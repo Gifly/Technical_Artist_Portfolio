@@ -212,17 +212,26 @@ function Index() {
       <Section id="materials" eyebrow="02 · Materials & Shaders" title="Master materials that scale from cinematic to console.">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {materials.map((m) => (
-            <figure key={m.name} className="group relative overflow-hidden rounded-lg border border-border bg-card">
+            <button
+              type="button"
+              key={m.name}
+              onClick={() => setOpenMat(m)}
+              className="group relative overflow-hidden rounded-lg border border-border bg-card text-left hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition"
+            >
               <img src={m.img} alt={m.name} width={768} height={768} loading="lazy" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-4">
                 <div className="font-display text-lg">{m.name}</div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-1">{m.tech}</div>
               </figcaption>
               <span className="absolute top-3 left-3 rounded-sm border border-primary/60 bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary">M_</span>
-            </figure>
+              <span className="absolute top-3 right-3 rounded-sm border border-border bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground opacity-0 group-hover:opacity-100 transition">View graph →</span>
+            </button>
           ))}
         </div>
       </Section>
+
+      <MaterialDialog material={openMat} onClose={() => setOpenMat(null)} />
+
 
       <Section id="blueprints" eyebrow="03 · Blueprint Tools" title="Editor tooling that unblocks entire teams.">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
