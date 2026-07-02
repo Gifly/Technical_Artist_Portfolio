@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getBlueprint, blueprints } from "@/lib/blueprints-data";
+import { getBlueprint, blueprints, type Blueprint } from "@/lib/blueprints-data";
 
 export const Route = createFileRoute("/blueprints/$slug")({
   loader: ({ params }) => {
@@ -52,7 +52,7 @@ function BlueprintDetail() {
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight max-w-4xl">{bp.name}</h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">{bp.desc}</p>
           <div className="mt-6 flex flex-wrap gap-2">
-            {bp.tech.map((t) => (
+            {bp.tech.map((t: string) => (
               <span key={t} className="font-mono text-[10px] uppercase tracking-widest text-primary border border-primary/40 px-2 py-1 rounded-sm">
                 {t}
               </span>
@@ -83,7 +83,7 @@ function BlueprintDetail() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary mb-4">Blueprint graphs</div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {bp.graphs.map((g, i) => (
+            {bp.graphs.map((g: Blueprint["graphs"][number], i: number) => (
               <figure key={i} className="overflow-hidden rounded-lg border border-border bg-card">
                 <img src={g.img} alt={g.caption} className="w-full aspect-video object-cover" />
                 <figcaption className="border-t border-border/60 px-5 py-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
@@ -100,7 +100,7 @@ function BlueprintDetail() {
           <div>
             <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary mb-4">Highlights</div>
             <ul className="space-y-3">
-              {bp.bullets.map((b) => (
+              {bp.bullets.map((b: string) => (
                 <li key={b} className="flex items-start gap-3 border-l-2 border-primary pl-4 text-muted-foreground leading-relaxed">
                   <span className="text-primary font-mono">▸</span><span>{b}</span>
                 </li>
