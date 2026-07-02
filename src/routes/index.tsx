@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { blueprints } from "@/lib/blueprints-data";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero.jpg";
 import reelImg from "@/assets/reel.jpg";
@@ -104,11 +105,6 @@ const materials: Material[] = [
   },
 ];
 
-const blueprints = [
-  { img: bp1, name: "Modular Interaction Framework", desc: "Component-based interactable system with replicated state across 40+ actors." },
-  { img: bp2, name: "Procedural Foliage Painter", desc: "Editor Utility Widget spawning biome-aware instanced meshes with LOD streaming." },
-  { img: bp3, name: "Master Material Library", desc: "Layer-based master shader used across 3 shipped titles. HLSL custom nodes." },
-];
 
 const systems = [
   { tag: "Combat", title: "Ability System Wrapper", body: "Data-driven GAS abstraction cutting designer iteration time by 60%." },
@@ -236,16 +232,22 @@ function Index() {
       <Section id="blueprints" eyebrow="03 · Blueprint Tools" title="Editor tooling that unblocks entire teams.">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {blueprints.map((b) => (
-            <article key={b.name} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-primary/50 transition">
+            <Link
+              key={b.slug}
+              to="/blueprints/$slug"
+              params={{ slug: b.slug }}
+              className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-primary/50 transition"
+            >
               <div className="relative overflow-hidden border-b border-border">
-                <img src={b.img} alt={b.name} width={1024} height={640} loading="lazy" className="aspect-[16/10] w-full object-cover opacity-90 group-hover:opacity-100 transition" />
+                <img src={b.cover} alt={b.name} width={1024} height={640} loading="lazy" className="aspect-[16/10] w-full object-cover opacity-90 group-hover:opacity-100 transition" />
                 <div className="absolute top-3 left-3 rounded-sm border border-accent/60 bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-accent">BP_</div>
+                <div className="absolute top-3 right-3 rounded-sm border border-border bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground opacity-0 group-hover:opacity-100 transition">View →</div>
               </div>
               <div className="flex-1 p-6">
-                <h3 className="font-display text-xl">{b.name}</h3>
+                <h3 className="font-display text-xl group-hover:text-primary transition">{b.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </Section>
