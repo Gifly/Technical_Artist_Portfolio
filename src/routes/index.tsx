@@ -132,8 +132,10 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
 }
 
 function Index() {
+  const [openMat, setOpenMat] = useState<Material | null>(null);
   return (
     <div className="min-h-screen bg-background text-foreground">
+
       <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/70 border-b border-border/60">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <a href="#top" className="flex items-center gap-2 font-display font-semibold tracking-tight">
