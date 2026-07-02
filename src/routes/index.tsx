@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero.jpg";
 import reelImg from "@/assets/reel.jpg";
 import matMetal from "@/assets/mat-metal.jpg";
@@ -12,6 +14,7 @@ import vfx1 from "@/assets/vfx-1.jpg";
 import vfx2 from "@/assets/vfx-2.jpg";
 import mocapImg from "@/assets/mocap.jpg";
 import gameplayImg from "@/assets/gameplay.jpg";
+import nodeGraphImg from "@/assets/node-graph.jpg";
 
 export const Route = createFileRoute("/")({ component: Index });
 
@@ -25,11 +28,80 @@ const nav = [
   ["Contact", "#contact"],
 ] as const;
 
-const materials = [
-  { img: matMetal, name: "Weathered Iron", tech: "PBR · Substance · Tri-planar" },
-  { img: matStone, name: "Rune Stone", tech: "Parallax Occlusion · Emissive" },
-  { img: matOrganic, name: "Bio Membrane", tech: "SSS · World-Position Offset" },
-  { img: matAsphalt, name: "Wet Asphalt", tech: "Puddle Blend · Ripple Sim" },
+type Material = {
+  img: string;
+  name: string;
+  tech: string;
+  nodes: string[];
+  usage: { img: string; caption: string }[];
+};
+
+const materials: Material[] = [
+  {
+    img: matMetal,
+    name: "Weathered Iron",
+    tech: "PBR · Substance · Tri-planar",
+    nodes: [
+      "TextureSampleParam2D — Albedo",
+      "TriPlanarProjection — World UVs",
+      "WorldAlignedNormal",
+      "Lerp — Rust Mask (VertexColor.R)",
+      "Fresnel — Edge Wear Boost",
+      "Material Attributes Output",
+    ],
+    usage: [
+      { img: gameplayImg, caption: "Hero weapon props in combat sandbox" },
+      { img: heroImg, caption: "Cinematic close-up under Lumen GI" },
+    ],
+  },
+  {
+    img: matStone,
+    name: "Rune Stone",
+    tech: "Parallax Occlusion · Emissive",
+    nodes: [
+      "Parallax Occlusion Mapping (32 steps)",
+      "HeightMap Sample",
+      "Emissive Pulse — Sine(Time * 0.6)",
+      "VertexColor Mask — Rune Reveal",
+      "Custom HLSL — Flow Distortion",
+    ],
+    usage: [
+      { img: vfx1, caption: "Ritual arena floor with pulsing runes" },
+      { img: heroImg, caption: "Environmental storytelling — sealed gate" },
+    ],
+  },
+  {
+    img: matOrganic,
+    name: "Bio Membrane",
+    tech: "SSS · World-Position Offset",
+    nodes: [
+      "Subsurface Profile — Skin",
+      "WorldPositionOffset — Breathing Sine",
+      "Noise — Vein Pattern",
+      "Thin-Film Interference",
+      "TwoSided Foliage Shading",
+    ],
+    usage: [
+      { img: vfx2, caption: "Boss creature dermal layer, real-time SSS" },
+      { img: gameplayImg, caption: "Interactive doorways in bio-lab level" },
+    ],
+  },
+  {
+    img: matAsphalt,
+    name: "Wet Asphalt",
+    tech: "Puddle Blend · Ripple Sim",
+    nodes: [
+      "Puddle Heightmap Blend",
+      "Flow Map — Ripple UV Panner",
+      "Distance Blend — LOD Roughness",
+      "Rain Ripple Normal (RGB packed)",
+      "Reflection Vector Boost",
+    ],
+    usage: [
+      { img: gameplayImg, caption: "Urban chase — dynamic weather system" },
+      { img: reelImg, caption: "Reel shot 00:42 — puddle reflections" },
+    ],
+  },
 ];
 
 const blueprints = [
