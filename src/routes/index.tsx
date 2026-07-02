@@ -105,11 +105,6 @@ const materials: Material[] = [
   },
 ];
 
-const blueprints = [
-  { img: bp1, name: "Modular Interaction Framework", desc: "Component-based interactable system with replicated state across 40+ actors." },
-  { img: bp2, name: "Procedural Foliage Painter", desc: "Editor Utility Widget spawning biome-aware instanced meshes with LOD streaming." },
-  { img: bp3, name: "Master Material Library", desc: "Layer-based master shader used across 3 shipped titles. HLSL custom nodes." },
-];
 
 const systems = [
   { tag: "Combat", title: "Ability System Wrapper", body: "Data-driven GAS abstraction cutting designer iteration time by 60%." },
