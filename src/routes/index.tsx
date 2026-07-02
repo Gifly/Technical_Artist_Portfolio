@@ -358,3 +358,58 @@ function Index() {
     </div>
   );
 }
+
+function MaterialDialog({ material, onClose }: { material: Material | null; onClose: () => void }) {
+  return (
+    <Dialog open={!!material} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-card border-border">
+        {material && (
+          <>
+            <DialogHeader>
+              <div className="flex items-center gap-3">
+                <span className="rounded-sm border border-primary/60 bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary">M_</span>
+                <DialogTitle className="font-display text-2xl">{material.name}</DialogTitle>
+              </div>
+              <DialogDescription className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {material.tech}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="mt-4 space-y-8">
+              <div>
+                <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary mb-3">Node Graph</div>
+                <div className="relative overflow-hidden rounded-lg border border-border">
+                  <img src={nodeGraphImg} alt={`${material.name} node graph`} width={1024} height={1024} loading="lazy" className="w-full h-auto object-cover" />
+                  <div className="absolute top-3 right-3 rounded-sm border border-accent/60 bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-accent">
+                    UE5 · Material Editor
+                  </div>
+                </div>
+                <ul className="mt-4 grid sm:grid-cols-2 gap-2">
+                  {material.nodes.map((n) => (
+                    <li key={n} className="flex items-start gap-2 rounded-md border border-border/60 bg-background/40 px-3 py-2 font-mono text-xs text-muted-foreground">
+                      <span className="text-primary">▸</span>
+                      <span>{n}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary mb-3">In-Engine Usage</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {material.usage.map((u, i) => (
+                    <figure key={i} className="overflow-hidden rounded-lg border border-border bg-background/40">
+                      <img src={u.img} alt={u.caption} width={1024} height={576} loading="lazy" className="aspect-video w-full object-cover" />
+                      <figcaption className="p-3 text-sm text-muted-foreground">{u.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
