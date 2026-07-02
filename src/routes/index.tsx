@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero.jpg";
 import reelImg from "@/assets/reel.jpg";
 import matMetal from "@/assets/mat-metal.jpg";
@@ -12,6 +14,7 @@ import vfx1 from "@/assets/vfx-1.jpg";
 import vfx2 from "@/assets/vfx-2.jpg";
 import mocapImg from "@/assets/mocap.jpg";
 import gameplayImg from "@/assets/gameplay.jpg";
+import nodeGraphImg from "@/assets/node-graph.jpg";
 
 export const Route = createFileRoute("/")({ component: Index });
 
@@ -25,11 +28,80 @@ const nav = [
   ["Contact", "#contact"],
 ] as const;
 
-const materials = [
-  { img: matMetal, name: "Weathered Iron", tech: "PBR · Substance · Tri-planar" },
-  { img: matStone, name: "Rune Stone", tech: "Parallax Occlusion · Emissive" },
-  { img: matOrganic, name: "Bio Membrane", tech: "SSS · World-Position Offset" },
-  { img: matAsphalt, name: "Wet Asphalt", tech: "Puddle Blend · Ripple Sim" },
+type Material = {
+  img: string;
+  name: string;
+  tech: string;
+  nodes: string[];
+  usage: { img: string; caption: string }[];
+};
+
+const materials: Material[] = [
+  {
+    img: matMetal,
+    name: "Weathered Iron",
+    tech: "PBR · Substance · Tri-planar",
+    nodes: [
+      "TextureSampleParam2D — Albedo",
+      "TriPlanarProjection — World UVs",
+      "WorldAlignedNormal",
+      "Lerp — Rust Mask (VertexColor.R)",
+      "Fresnel — Edge Wear Boost",
+      "Material Attributes Output",
+    ],
+    usage: [
+      { img: gameplayImg, caption: "Hero weapon props in combat sandbox" },
+      { img: heroImg, caption: "Cinematic close-up under Lumen GI" },
+    ],
+  },
+  {
+    img: matStone,
+    name: "Rune Stone",
+    tech: "Parallax Occlusion · Emissive",
+    nodes: [
+      "Parallax Occlusion Mapping (32 steps)",
+      "HeightMap Sample",
+      "Emissive Pulse — Sine(Time * 0.6)",
+      "VertexColor Mask — Rune Reveal",
+      "Custom HLSL — Flow Distortion",
+    ],
+    usage: [
+      { img: vfx1, caption: "Ritual arena floor with pulsing runes" },
+      { img: heroImg, caption: "Environmental storytelling — sealed gate" },
+    ],
+  },
+  {
+    img: matOrganic,
+    name: "Bio Membrane",
+    tech: "SSS · World-Position Offset",
+    nodes: [
+      "Subsurface Profile — Skin",
+      "WorldPositionOffset — Breathing Sine",
+      "Noise — Vein Pattern",
+      "Thin-Film Interference",
+      "TwoSided Foliage Shading",
+    ],
+    usage: [
+      { img: vfx2, caption: "Boss creature dermal layer, real-time SSS" },
+      { img: gameplayImg, caption: "Interactive doorways in bio-lab level" },
+    ],
+  },
+  {
+    img: matAsphalt,
+    name: "Wet Asphalt",
+    tech: "Puddle Blend · Ripple Sim",
+    nodes: [
+      "Puddle Heightmap Blend",
+      "Flow Map — Ripple UV Panner",
+      "Distance Blend — LOD Roughness",
+      "Rain Ripple Normal (RGB packed)",
+      "Reflection Vector Boost",
+    ],
+    usage: [
+      { img: gameplayImg, caption: "Urban chase — dynamic weather system" },
+      { img: reelImg, caption: "Reel shot 00:42 — puddle reflections" },
+    ],
+  },
 ];
 
 const blueprints = [
@@ -60,8 +132,10 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
 }
 
 function Index() {
+  const [openMat, setOpenMat] = useState<Material | null>(null);
   return (
     <div className="min-h-screen bg-background text-foreground">
+
       <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/70 border-b border-border/60">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <a href="#top" className="flex items-center gap-2 font-display font-semibold tracking-tight">
@@ -138,17 +212,26 @@ function Index() {
       <Section id="materials" eyebrow="02 · Materials & Shaders" title="Master materials that scale from cinematic to console.">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {materials.map((m) => (
-            <figure key={m.name} className="group relative overflow-hidden rounded-lg border border-border bg-card">
+            <button
+              type="button"
+              key={m.name}
+              onClick={() => setOpenMat(m)}
+              className="group relative overflow-hidden rounded-lg border border-border bg-card text-left hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition"
+            >
               <img src={m.img} alt={m.name} width={768} height={768} loading="lazy" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-4">
                 <div className="font-display text-lg">{m.name}</div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-1">{m.tech}</div>
               </figcaption>
               <span className="absolute top-3 left-3 rounded-sm border border-primary/60 bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary">M_</span>
-            </figure>
+              <span className="absolute top-3 right-3 rounded-sm border border-border bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground opacity-0 group-hover:opacity-100 transition">View graph →</span>
+            </button>
           ))}
         </div>
       </Section>
+
+      <MaterialDialog material={openMat} onClose={() => setOpenMat(null)} />
+
 
       <Section id="blueprints" eyebrow="03 · Blueprint Tools" title="Editor tooling that unblocks entire teams.">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -275,3 +358,58 @@ function Index() {
     </div>
   );
 }
+
+function MaterialDialog({ material, onClose }: { material: Material | null; onClose: () => void }) {
+  return (
+    <Dialog open={!!material} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-card border-border">
+        {material && (
+          <>
+            <DialogHeader>
+              <div className="flex items-center gap-3">
+                <span className="rounded-sm border border-primary/60 bg-background/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary">M_</span>
+                <DialogTitle className="font-display text-2xl">{material.name}</DialogTitle>
+              </div>
+              <DialogDescription className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {material.tech}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="mt-4 space-y-8">
+              <div>
+                <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary mb-3">Node Graph</div>
+                <div className="relative overflow-hidden rounded-lg border border-border">
+                  <img src={nodeGraphImg} alt={`${material.name} node graph`} width={1024} height={1024} loading="lazy" className="w-full h-auto object-cover" />
+                  <div className="absolute top-3 right-3 rounded-sm border border-accent/60 bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-accent">
+                    UE5 · Material Editor
+                  </div>
+                </div>
+                <ul className="mt-4 grid sm:grid-cols-2 gap-2">
+                  {material.nodes.map((n) => (
+                    <li key={n} className="flex items-start gap-2 rounded-md border border-border/60 bg-background/40 px-3 py-2 font-mono text-xs text-muted-foreground">
+                      <span className="text-primary">▸</span>
+                      <span>{n}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary mb-3">In-Engine Usage</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {material.usage.map((u, i) => (
+                    <figure key={i} className="overflow-hidden rounded-lg border border-border bg-background/40">
+                      <img src={u.img} alt={u.caption} width={1024} height={576} loading="lazy" className="aspect-video w-full object-cover" />
+                      <figcaption className="p-3 text-sm text-muted-foreground">{u.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
