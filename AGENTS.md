@@ -11,3 +11,4 @@
 
 - Keep game entries in a shared browser-safe catalog and render the gallery and details under an Outlet-based /games layout so both views use the same project media and identifiers.
 - Use bundled asset imports for game media; source-file URLs are unavailable in published output.
+- Import uploaded game media through CDN asset JSON pointers and use click-to-load YouTube embeds with original-link fallbacks, because PDF video links are not raw video files.
