@@ -11,6 +11,10 @@ export const Route = createFileRoute("/blueprints/$slug")({
     meta: [
       { title: loaderData ? `${loaderData.bp.name} — Blueprint breakdown` : "Blueprint" },
       { name: "description", content: loaderData?.bp.desc ?? "Blueprint breakdown" },
+      { property: "og:title", content: loaderData ? `${loaderData.bp.name} — Blueprint breakdown` : "Blueprint — Kade Portfolio" },
+      { property: "og:description", content: loaderData?.bp.desc ?? "Unreal Engine Blueprint tools and mechanics." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: BlueprintDetail,

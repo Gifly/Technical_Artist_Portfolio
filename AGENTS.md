@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep game entries in a shared browser-safe catalog and render the gallery and details under an Outlet-based /games layout so both views use the same project media and identifiers.
+- Use bundled asset imports for game media; source-file URLs are unavailable in published output.

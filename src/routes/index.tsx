@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { blueprints } from "@/lib/blueprints-data";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero.jpg";
@@ -17,7 +18,17 @@ import mocapImg from "@/assets/mocap.jpg";
 import gameplayImg from "@/assets/gameplay.jpg";
 import nodeGraphImg from "@/assets/node-graph.jpg";
 
-export const Route = createFileRoute("/")({ component: Index });
+export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "Kade — Technical Artist Portfolio & Games" },
+    { name: "description", content: "Unreal Engine technical art, game projects, materials and Blueprint tools." },
+    { property: "og:title", content: "Kade — Technical Artist Portfolio & Games" },
+    { property: "og:description", content: "Explore game projects and Unreal Engine technical art." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: Index,
+});
 
 const nav = [
   ["Reel", "#reel"],
@@ -139,6 +150,7 @@ function Index() {
             <span>KADE<span className="text-primary">.</span>TA</span>
           </a>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
+            <Link to="/games" className="hover:text-foreground transition">My Games</Link>
             {nav.map(([label, href]) => (
               <a key={href} href={href} className="hover:text-foreground transition">{label}</a>
             ))}
@@ -169,9 +181,9 @@ function Index() {
             <a href="#reel" className="rounded-md px-6 py-3 font-medium text-primary-foreground shadow-[var(--shadow-ember)]" style={{ background: "var(--gradient-ember)" }}>
               Watch demo reel
             </a>
-            <a href="#materials" className="rounded-md border border-border bg-card/50 px-6 py-3 font-medium hover:border-primary/60 hover:text-primary transition">
-              Explore work
-            </a>
+            <Button asChild variant="outline" className="h-auto bg-card/50 px-6 py-3 font-medium hover:border-primary/60">
+              <Link to="/games">Explore work</Link>
+            </Button>
           </div>
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl">
             {[
